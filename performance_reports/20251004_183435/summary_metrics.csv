@@ -1,0 +1,7 @@
+metric,value
+total_uploads,50
+failed_uploads,0
+throughput_uploads_per_sec,0.56
+avg_cpu_sec,7.31
+avg_working_set_kb,48642.77
+avg_private_mem_kb,58957.86

@@ -1,15 +1,13 @@
 // controllers/files.controller.js
 const path = require('path');
 const fs = require('fs');
-const { pipeline } = require('stream/promises');
-const multipartParser = require('../utils/multipartParser');
 const fileService = require('../services/file.service');
+const multipartParser = require('../utils/multipartParser');
 const logger = require('../utils/logger');
 
 const uploadsDir = path.resolve(__dirname, '..', 'storage', 'uploads');
 
 exports.uploadFile = async (req, res) => {
-  // Esto usa el parser multipart por streaming. Sólo admite 1 campo 'file'.
   try {
     const result = await multipartParser.parseSingleFile(req, uploadsDir);
     if (!result) {
@@ -17,13 +15,16 @@ exports.uploadFile = async (req, res) => {
       return res.end(JSON.stringify({ error: 'No se recibió archivo en campo "file"' }));
     }
 
-    // result: { id, path, originalName, mimetype }
     const { id, path: filePath, originalName, mimetype } = result;
 
-    // crea meta pending y encola procesamiento
     await fileService.createPendingMeta(id, {
-      id, originalName, filename: path.basename(filePath), mimetype,
-      path: filePath, status: 'pending', uploadedAt: new Date().toISOString()
+      id,
+      originalName,
+      filename: path.basename(filePath),
+      mimetype,
+      path: filePath,
+      status: 'pending',
+      uploadedAt: new Date().toISOString()
     });
 
     fileService.enqueueProcessing({ id, path: filePath, originalName, mimetype });
