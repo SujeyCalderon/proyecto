@@ -2,7 +2,7 @@
 const metaStore = require('../utils/metaStore');
 const WorkerPool = require('../workers/workerPool');
 
-const pool = new WorkerPool(2); // tamaño de pool por proceso
+const pool = new WorkerPool(2); 
 
 async function createPendingMeta(id, info) {
   await metaStore.saveMeta(id, info);

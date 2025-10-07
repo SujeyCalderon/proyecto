@@ -4,10 +4,13 @@
   "description": "",
   "main": "cluster.js",
   "scripts": {
-   "start:single": "node server.js",
-   "start:cluster": "node cluster.js"
-},
+    "start:single": "node server.js",
+    "start:cluster": "node cluster.js"
+  },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "busboy": "^1.6.0"
+  }
 }

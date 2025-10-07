@@ -13,12 +13,10 @@ param(
     [int]$DurationStats = 90,
 
     [string]$ServerUrl = "http://localhost:3000",
-    [string]$FilePath = ".\testdata\1mb.bin"
+    [string]$FilePath = ".\testdata\1mb.bin+"
 )
 
-# ---------------------------
-# Preparación de carpetas
-# ---------------------------
+
 $now = Get-Date -Format "yyyyMMdd_HHmmss"
 $baseFolder = Join-Path -Path (Get-Location) -ChildPath ("performance_reports\$Mode" + "_" + $now)
 if (-not (Test-Path $baseFolder)) { New-Item -ItemType Directory -Path $baseFolder -Force | Out-Null }

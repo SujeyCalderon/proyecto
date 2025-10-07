@@ -1,0 +1,12 @@
+Metric,Value
+Mode,cluster
+Timestamp,20251006_143440
+NumRequestedUploads,50
+TotalAttempts,50
+SuccessfulUploads,50
+FailedUploads,0
+AvgUploadTimeMs,56.63
+ThroughputUploadsPerSec,0.11
+AvgNodeCpuSeconds,0.96
+AvgNodeWorkingSetKB,35741.18
+AvgNodePrivateKB,23427.39
